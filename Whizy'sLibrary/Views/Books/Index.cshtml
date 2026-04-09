@@ -1,0 +1,32 @@
+﻿@model List<Book>
+
+@{
+    ViewData["Title"] = "Books";
+    Layout = "_Layout";
+}
+
+<h2>📚 Explore Books</h2>
+
+<div class="d-flex overflow-auto">
+
+    @foreach (var book in Model)
+    {
+        <div class="card shadow-lg">
+            <img src="/images/book-placeholder.jpg" class="card-img-top" />
+            <div class="card-body">
+                <h5>@book.Title</h5>
+                <p>@book.Author</p>
+            </div>
+
+            @if (book.IsPremium)
+            {
+                <span class="text-danger">🔒 Premium</span>
+            }
+
+            <a href="/Books/Download?fileName=@book.PdfPath" class="btn btn-sm btn-primary mt-2">
+                Download
+            </a>
+        </div>
+    }
+
+</div>

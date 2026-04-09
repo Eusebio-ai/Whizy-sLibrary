@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Whizy's Library</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+
+    <style>
+        body {
+            background-color: #111;
+            color: #fff;
+        }
+
+        .navbar {
+            background-color: #000;
+        }
+
+        .card {
+            background-color: #1c1c1c;
+            color: white;
+            transition: transform 0.2s;
+        }
+
+            .card:hover {
+                transform: scale(1.05);
+            }
+
+        .btn-primary {
+            background-color: #e50914;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-dark p-3">
+        <a class="navbar-brand" href="/">📚 Whizy Library</a>
+
+        <div>
+            <a href="/Account/Login" class="btn btn-outline-light btn-sm">Login</a>
+            <a href="/Account/Register" class="btn btn-danger btn-sm">Register</a>
+            <a href="/Admin" class="btn btn-warning btn-sm">Admin</a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a href="/Admin" class="btn btn-warning btn-sm">Admin</a>
+            }
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+</body>
+</html>

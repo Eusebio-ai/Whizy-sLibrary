@@ -1,0 +1,12 @@
+﻿@model Book
+
+<form method="post">
+    <input asp-for="Title" placeholder="Title" />
+    <input asp-for="Author" placeholder="Author" />
+
+    <label>
+        <input type="checkbox" asp-for="IsPremium" /> Premium
+    </label>
+
+    <button type="submit">Save</button>
+</form>
